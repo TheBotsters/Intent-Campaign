@@ -1,7 +1,7 @@
 import { Decimal } from "./decimal.ts";
 
 /**
- * A broker ticket as read from Schwab. AeonDesk reads orders; it never
+ * A broker ticket as supplied by the caller. This core reads orders; it never
  * creates, changes, previews, or cancels one. This type has no method that
  * would do so. Order status is stored and is not used for matching
  * (section 6.6). The only order fact matching consults is the filled

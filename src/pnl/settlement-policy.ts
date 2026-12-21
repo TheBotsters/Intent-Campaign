@@ -22,7 +22,7 @@ export type Assessment =
 /**
  * Whether a still-open option is presumed settled. Long and short alike
  * (decision 2, Dec 14 2026). Pure: it never closes an intent and never
- * creates a Fill; a Schwab row that posts later replaces the presumption.
+ * creates a Fill; a broker row that posts later replaces the presumption.
  *
  * Before 16:15 ET on the expiration date: not-yet.
  * Equity or ETF options: presumed expired at $0 only when the underlying's

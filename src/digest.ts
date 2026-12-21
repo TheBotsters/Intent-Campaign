@@ -1,8 +1,8 @@
 /**
  * A short content digest for change detection (not security): two FNV-1a
  * 32-bit hashes over the UTF-16 code units, with different offsets, as 16
- * hex characters. The Swift host computes the same digest
- * (ContentDigest in CoreWorker.swift) to check that resolutions.json did not change
+ * hex characters. A host can compute the same digest
+ * to check that resolutions.json did not change
  * between a read and a write.
  */
 export function contentDigest(text: string): string {

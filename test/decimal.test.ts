@@ -13,13 +13,13 @@ describe("exact decimals and instants", () => {
     assert.throws(() => Decimal.parse("1.123456789"), DomainError);
   });
 
-  it("converts Schwab JSON numbers at the boundary", () => {
+  it("converts broker JSON numbers at the boundary", () => {
     assert.equal(Decimal.fromJsonNumber(0.65).toString(), "0.65");
     assert.equal(Decimal.fromJsonNumber(211.06).toString(), "211.06");
     assert.equal(Decimal.fromJsonNumber(-0.65).abs().toString(), "0.65");
   });
 
-  it("parses Schwab timestamps without reading a clock", () => {
+  it("parses broker timestamps without reading a clock", () => {
     const instant = Instant.parse("2026-04-18T14:32:11+0000");
     assert.equal(instant.utcDate().toString(), "2026-04-18");
     const zoned = Instant.parse("2026-05-31T23:00:00-05:00");

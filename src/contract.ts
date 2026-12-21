@@ -102,7 +102,7 @@ export class Contract {
   }
 
   /**
-   * The OCC option symbol Schwab quotes use: root padded to 6, YYMMDD, C or P,
+   * The OCC option symbol used for quotes: root padded to 6, YYMMDD, C or P,
    * strike × 1000 in 8 digits. Null when the root or strike cannot be written.
    */
   occSymbol(root: string = this.underlying): string | null {
@@ -117,7 +117,7 @@ export class Contract {
   }
 
   /**
-   * The symbol to ask Schwab for a quote. The tape's own symbol wins when it
+   * The symbol to request a quote. The tape's own symbol wins when it
    * parses as OCC and names this right, expiration, and strike (an SPXW
    * weekly has root SPXW and underlying $SPX). Otherwise built from the
    * underlying. Null when neither works.
@@ -210,7 +210,7 @@ export class Contract {
   /**
    * True when `asOf`'s UTC date is strictly after the expiration date.
    * TODO(design): this uses the UTC date of the passed instant and the
-   * YYYY-MM-DD prefix of Schwab's expiration timestamp. It does not apply
+   * YYYY-MM-DD prefix of the expiration timestamp. It does not apply
    * an exchange close (for example 16:00 America/New_York).
    */
   isPastExpiration(asOf: Instant): boolean {

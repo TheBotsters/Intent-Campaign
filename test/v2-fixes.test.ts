@@ -645,7 +645,7 @@ describe("only intents open at the fill's time count", () => {
 });
 
 describe("option closes use intents open at the fill's time", () => {
-  it("leaves Peter's short-option 3:00 buy unmatched when two shorts were open", () => {
+  it("leaves a short-option 3:00 buy unmatched when two shorts were open", () => {
     const transactions = [
       transaction({
         activityId: 1,
@@ -703,7 +703,7 @@ describe("option closes use intents open at the fill's time", () => {
     assert.equal(snapshot.realizedPnl().net.amount.toString(), booked.net.amount.toString());
   });
 
-  it("leaves Peter's long-option 3:00 sell unmatched when two longs were open", () => {
+  it("leaves a long-option 3:00 sell unmatched when two longs were open", () => {
     const transactions = [
       transaction({
         activityId: 1,
@@ -1823,7 +1823,7 @@ describe("an ambiguous close is never folded into a sum", () => {
 });
 
 describe("a straddling intent is open from its first leg", () => {
-  it("leaves Peter's BTC of 5 unmatched as ambiguous-close when a short straddles 15:00", () => {
+  it("leaves a BTC of 5 unmatched as ambiguous-close when a short straddles 15:00", () => {
     const transactions = [
       transaction({
         activityId: 1,
@@ -1913,7 +1913,7 @@ describe("a straddling intent is open from its first leg", () => {
     assert.ok(snapshot.realizedPnl().isZero());
   });
 
-  it("leaves Peter's long STC of 5 unmatched as ambiguous-close when a long straddles 15:00", () => {
+  it("leaves a long STC of 5 unmatched as ambiguous-close when a long straddles 15:00", () => {
     const transactions = [
       transaction({
         activityId: 1,

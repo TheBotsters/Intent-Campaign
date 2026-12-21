@@ -2,7 +2,7 @@ import { DomainError } from "./domain-error.ts";
 
 /**
  * Exact decimal as an integer at a fixed scale of 8.
- * Domain arithmetic never uses IEEE floats. The Schwab tape is the only
+ * Domain arithmetic never uses IEEE floats. A broker adapter is the only
  * place that accepts a JSON number, and it converts at the boundary.
  */
 const SCALE = 8;
@@ -51,7 +51,7 @@ export class Decimal {
   }
 
   /**
-   * Broker-boundary conversion only. Schwab JSON numbers are IEEE floats.
+   * Broker-boundary conversion only. Broker JSON numbers are IEEE floats.
    * TODO(design): prefer a decimal string from the host when one is available.
    * `toFixed` rounds half away from zero at scale 8.
    */

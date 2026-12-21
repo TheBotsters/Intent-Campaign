@@ -2,11 +2,11 @@ import { DomainError } from "./domain-error.ts";
 import { CalendarDate, Instant } from "./instant.ts";
 
 /**
- * America/Los_Angeles civil dates. Report windows and the tape's day
- * boundaries are Pacific, as in TradeBridge (pnl/time.js).
+ * America/Los_Angeles civil dates. Report windows and tape day
+ * boundaries are Pacific.
  *
- * This uses Intl.DateTimeFormat with a time zone. JavaScriptCore has it; the
- * Swift tests run this module under SES lockdown in JavaScriptCore to prove it.
+ * This uses Intl.DateTimeFormat with a time zone. JavaScriptCore has it, and
+ * host tests can run this module under SES lockdown in JavaScriptCore to prove it.
  * No Date object is used: the core does not read a clock.
  */
 export const PACIFIC_ZONE = "America/Los_Angeles";
@@ -90,7 +90,7 @@ export function pacificStartOfDayMs(date: CalendarDate): number {
   return pacificWallTimeMs(date, 0, 0, 0);
 }
 
-/** 23:59:59 Pacific on `date`, the end bound TradeBridge sends Schwab. */
+/** 23:59:59 Pacific on `date`, the inclusive end of that Pacific day. */
 export function pacificEndOfDayMs(date: CalendarDate): number {
   return pacificWallTimeMs(date, 23, 59, 59);
 }

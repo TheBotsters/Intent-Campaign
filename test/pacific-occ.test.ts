@@ -49,7 +49,7 @@ describe("Pacific time", () => {
 });
 
 describe("OCC symbols on Contract", () => {
-  it("parses and writes Schwab OCC option symbols", () => {
+  it("parses and writes OCC option symbols", () => {
     const parsed = Contract.parseOcc("SPXW  261218P05800000");
     assert.equal(parsed?.root, "SPXW");
     assert.equal(parsed.expiration.toString(), "2026-12-18");

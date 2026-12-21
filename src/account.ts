@@ -1,6 +1,6 @@
 /**
- * Masks an account key the way the Swift shell does (`AccountMask.last4`).
- * Last four characters; fully masked when the key has four or fewer.
+ * Masks an account key to its last four characters.
+ * Fully masked when the key has four or fewer.
  */
 export function maskAccount(accountKey: string): string {
   const trimmed = accountKey.trim();

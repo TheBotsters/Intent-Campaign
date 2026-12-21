@@ -2,7 +2,7 @@
  * The P&L report schema, version 1. The one contract between the core and
  * the Day and Month windows: the windows read nothing else. Amounts are
  * decimal strings in USD. Accounts are shown as the masked last four; the
- * account id is Schwab's account hash (never the account number).
+ * account id is the broker account hash (never the account number).
  */
 export const PNL_SCHEMA_VERSION = 1;
 
@@ -69,7 +69,7 @@ export interface RealizedGroup {
   readonly account: string;
   readonly underlying: string;
   readonly closedOn: string;
-  /** The Schwab order the closing fills share, or null (presumed, or no order id). */
+  /** The broker order the closing fills share, or null (presumed, or no order id). */
   readonly orderId: string | null;
   readonly legs: readonly LegView[];
   readonly total: PnlFigure;

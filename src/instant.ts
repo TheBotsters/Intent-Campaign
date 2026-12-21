@@ -70,7 +70,7 @@ export class Instant {
     return Number(this.epochMs);
   }
 
-  /** `YYYY-MM-DDTHH:mm:ss.SSSZ` in UTC, the shape Schwab accepts in a query. */
+  /** `YYYY-MM-DDTHH:mm:ss.SSSZ` in UTC, a common broker query timestamp shape. */
   toISOString(): string {
     const days = floorDiv(this.epochMs, 86_400_000n);
     const ofDay = Number(this.epochMs - days * 86_400_000n);
@@ -121,7 +121,7 @@ export class CalendarDate {
     return new CalendarDate(year, month, day);
   }
 
-  /** The `YYYY-MM-DD` prefix of a Schwab timestamp, with no zone conversion. */
+  /** The `YYYY-MM-DD` prefix of a timestamp, with no zone conversion. */
   static parsePrefix(timestamp: string): CalendarDate {
     const match = /^(\d{4}-\d{2}-\d{2})/.exec(timestamp.trim());
     if (!match?.[1]) {

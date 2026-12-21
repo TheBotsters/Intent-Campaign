@@ -3,7 +3,7 @@ import { CalendarDate } from "./instant.ts";
 
 /**
  * Civil dates and wall times in a named time zone, through Intl (JavaScriptCore
- * has it; the Swift tests run the core under SES lockdown to prove it).
+ * has it; host tests can run the core under SES lockdown to prove it).
  * No Date object is used: the core does not read a clock.
  *
  * America/New_York is the exchange zone: the 16:15 ET settlement cutoff and

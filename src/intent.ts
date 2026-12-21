@@ -255,10 +255,9 @@ export abstract class Intent {
 
   /**
    * The Pacific date this intent closed on: the date of its last closing
-   * fill. An expiration or assignment fill that Schwab posts on, or up to 4
+   * fill. An expiration or assignment fill that posts on, or up to 4
    * days after, the option's expiration date is dated to the expiration
-   * date (TradeBridge's rule), so a Friday expiry posted Monday lands on
-   * Friday. Null while open.
+   * date, so a Friday expiry posted Monday lands on Friday. Null while open.
    */
   closedOn(): CalendarDate | null {
     if (this.props.state === IntentStateName.Closed) {

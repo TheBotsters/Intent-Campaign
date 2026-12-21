@@ -202,7 +202,7 @@ export function buildPnlReport(args: ReportArgs): PnlReport {
   }
   if (selection.message !== null) notes.unshift({ kind: `selection-${selection.state}`, text: selection.message });
   if (feesUnverified > 0) {
-    notes.push({ kind: "fees-unverified", text: `Fees unverified: ${feesUnverified.toString()} fill(s). Schwab's net amount does not match the item costs (or is missing). Numbers are unchanged.` });
+    notes.push({ kind: "fees-unverified", text: `Fees unverified: ${feesUnverified.toString()} fill(s). The broker's net amount does not match the item costs (or is missing). Numbers are unchanged.` });
   }
 
   return {
